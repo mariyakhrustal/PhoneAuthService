@@ -1,0 +1,30 @@
+{% extends 'users/base.html' %}
+
+{% block title %}Верификация{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-5">Введите код подтверждения</h1>
+    <div class="card p-4 mb-3">
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+            <p>
+                {{ form.code.label_tag }}<br>
+                {{ form.code }}
+                {{ form.code.errors }}
+            </p>
+
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+
+        <hr>
+
+        <form method="post" action="{% url 'users:login' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-warning">Отправить код заново</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

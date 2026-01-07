@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{% url 'users:home' %}">Сервис</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'users:home' %}">Главная</a></li>
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'users:profile' %}">Мой профиль</a></li>
+                {% endif %}
+            </ul>
+
+            <div class="d-flex">
+                {% if user.is_authenticated %}
+                <form method="post" action="{% url 'users:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger mt-1 me-3">Выйти</button>
+                </form>
+                {% else %}
+                <a class="btn btn-outline-success me-2" href="{% url 'users:login' %}">Авторизация</a>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</nav>

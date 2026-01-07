@@ -1,0 +1,33 @@
+{% extends 'users/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-5">Реферальный сервис</h1>
+    {% if user.is_authenticated %}
+    <div class="card p-4 mb-3">
+        <h4 class="mb-3">Вы авторизованы</h4>
+        <p><b>Номер телефона:</b> {{ user.phone }}</p>
+        <p>
+            <b>Ваш инвайт-код:</b>
+            {% if user.invite_code %}
+            <span class="badge bg-success">{{ user.invite_code }}</span>
+            {% else %}
+            <span class="text-muted">еще не сгенерирован</span>
+            {% endif %}
+        </p>
+        <a href="{% url 'users:profile' %}" class="btn btn-primary mt-2">Перейти в профиль</a>
+    </div>
+    {% else %}
+    <div class="card p-4 mb-3 text-center">
+        <h4 class="mb-3">Добро пожаловать!</h4>
+        <p>
+            Этот сервис позволяет авторизоваться по номеру телефона
+            и использовать инвайт-коды для реферальной системы.
+        </p>
+        <a href="{% url 'users:login' %}" class="btn btn-success mt-3">Войти по номеру телефона</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
