@@ -5,12 +5,13 @@ from datetime import timedelta
 
 from django.contrib import messages
 from django.contrib.auth import login
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import DetailView, FormView
 
-from users.forms import CodeForm, PhoneForm
+from users.forms import ActivateInviteForm, CodeForm, PhoneForm
 from users.models import User
 
 
@@ -77,3 +78,23 @@ class ProfileView(DetailView):
             user.invite_code = secrets.token_hex(3)  # 6 символов
             user.save()
         return user
+
+
+class ActivateInviteView(LoginRequiredMixin, FormView):
+    template_name = "users/activate_invite.html"
+    form_class = ActivateInviteForm
+    success_url = reverse_lazy("users:profile")
+
+    def form_valid(self, form):
+        code = form.cleaned_data["invite_code"]
+        inviter = User.objects.filter(invite_code=code).first()
+        if not inviter:
+            form.add_error("invite_code", "Код не найден")
+            return self.form_invalid(form)
+        user = self.request.user
+        if user.activated_invite_code:
+            form.add_error(None, "Инвайт-код уже активирован")
+            return self.form_invalid(form)
+        user.activated_invite_code = inviter
+        user.save()
+        return super().form_valid(form)
