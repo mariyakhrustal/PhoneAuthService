@@ -28,10 +28,7 @@ class PhoneLoginView(FormView):
         user.auth_code = code
         user.auth_code_created_at = timezone.now()
         user.save()
-
-        # Печатаем в консоль (имитация SMS)
         print(f"Код подтверждения для {phone}: {code}")
-
         self.request.session["user_phone"] = phone
         return super().form_valid(form)
 
@@ -63,6 +60,7 @@ class PhoneVerifyView(FormView):
 
         login(self.request, user)
         user.auth_code = None
+        user.auth_code_created_at = None
         user.save()
         return super().form_valid(form)
 
