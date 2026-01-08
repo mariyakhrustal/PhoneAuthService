@@ -11,3 +11,9 @@ class CodeForm(forms.Form):
 
 class ActivateInviteForm(forms.Form):
     invite_code = forms.CharField(max_length=6, label="Введите инвайт-код")
+
+    def clean_invite_code(self):
+        code = self.cleaned_data.get("invite_code")
+        if len(code) != 6:
+            raise forms.ValidationError("Код должен состоять из 6 символов")
+        return code

@@ -17,7 +17,7 @@
         {% endif %}
         <h5 class="mb-2 mt-3">Ваши рефералы</h5>
         <ul>
-            {% for referral in user.referrals.all %}
+            {% for referral in referrals %}
             <li>{{ referral.phone }}</li>
             {% empty %}
             <li>Нет рефералов</li>

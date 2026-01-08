@@ -8,23 +8,16 @@
     <div class="card p-4 mb-3">
         <form method="post">
             {% csrf_token %}
-
             {{ form.non_field_errors }}
             <p>
                 {{ form.code.label_tag }}<br>
                 {{ form.code }}
                 {{ form.code.errors }}
             </p>
-
             <button type="submit" class="btn btn-primary">Войти</button>
         </form>
-
         <hr>
-
-        <form method="post" action="{% url 'users:login' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-warning">Отправить код заново</button>
-        </form>
+        <a href="{% url 'users:login' %}" style="width: 250px;" class="btn btn-warning">Отправить код заново</a>
     </div>
 </div>
 {% endblock %}
