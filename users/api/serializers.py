@@ -4,6 +4,7 @@ from users.models import User
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
+    activated_invite_code = serializers.SlugRelatedField(read_only=True, slug_field="invite_code")
     referrals = serializers.SerializerMethodField()
 
     class Meta:
@@ -16,5 +17,4 @@ class UserProfileSerializer(serializers.ModelSerializer):
         )
 
     def get_referrals(self, obj):
-        users = User.objects.filter(activated_invite_code=obj)
-        return [user.phone for user in users]
+        return [user.phone for user in obj.referrals.all()]
