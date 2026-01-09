@@ -11,6 +11,8 @@ from users.models import User
 
 
 class PhoneLoginAPIView(APIView):
+    """При вводе номера отправляет пользователю 4-значный код подтверждения."""
+
     authentication_classes = []
     permission_classes = (AllowAny,)
 
@@ -27,6 +29,8 @@ class PhoneLoginAPIView(APIView):
 
 
 class PhoneVerifyAPIView(APIView):
+    """При правильном вводе кода подтверждения авторизует пользователя."""
+
     authentication_classes = []
     permission_classes = (AllowAny,)
 
@@ -38,7 +42,6 @@ class PhoneVerifyAPIView(APIView):
         try:
             user = services.verify_auth_code(phone, code)
             refresh = RefreshToken.for_user(user)
-
             return Response(
                 {
                     "message": "Авторизация успешна",
@@ -46,12 +49,13 @@ class PhoneVerifyAPIView(APIView):
                     "refresh": str(refresh),
                 }
             )
-
         except ValidationError as e:
             return Response({"error": e.message}, status=status.HTTP_400_BAD_REQUEST)
 
 
 class ProfileAPIView(APIView):
+    """Контроллер для отображения профиля пользователя."""
+
     permission_classes = (IsAuthenticated,)
 
     def get(self, request):
@@ -61,6 +65,8 @@ class ProfileAPIView(APIView):
 
 
 class ActivateInviteAPIView(APIView):
+    """Контроллер для активации инвайт-кода другого пользователя."""
+
     permission_classes = (IsAuthenticated,)
 
     def post(self, request):

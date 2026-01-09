@@ -2,9 +2,8 @@ from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from users.api.views import ActivateInviteAPIView, PhoneLoginAPIView, PhoneVerifyAPIView, ProfileAPIView
-from users.apps import UsersConfig
 
-app_name = UsersConfig.name
+app_name = "api"
 
 urlpatterns = [
     path("login/", PhoneLoginAPIView.as_view(), name="api_phone_login"),

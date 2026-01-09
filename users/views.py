@@ -10,6 +10,8 @@ from users.models import User
 
 
 class PhoneLoginView(FormView):
+    """При вводе номера отправляет пользователю 4-значный код подтверждения."""
+
     template_name = "users/login.html"
     form_class = PhoneForm
     success_url = reverse_lazy("users:verify")
@@ -23,6 +25,8 @@ class PhoneLoginView(FormView):
 
 
 class PhoneVerifyView(FormView):
+    """При правильном вводе кода подтверждения авторизует пользователя."""
+
     template_name = "users/verify.html"
     form_class = CodeForm
     success_url = reverse_lazy("users:profile")
@@ -43,6 +47,8 @@ class PhoneVerifyView(FormView):
 
 
 class ProfileView(LoginRequiredMixin, DetailView):
+    """Контроллер для отображения профиля пользователя."""
+
     model = User
     template_name = "users/profile.html"
 
@@ -56,6 +62,8 @@ class ProfileView(LoginRequiredMixin, DetailView):
 
 
 class ActivateInviteView(LoginRequiredMixin, FormView):
+    """Контроллер для активации инвайт-кода другого пользователя."""
+
     template_name = "users/activate_invite.html"
     form_class = ActivateInviteForm
     success_url = reverse_lazy("users:profile")
