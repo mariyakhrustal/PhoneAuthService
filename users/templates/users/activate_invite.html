@@ -1,0 +1,16 @@
+{% extends "users/base.html" %}
+
+{% block title %}Активация инвайта{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-5">Активировать инвайт-код</h1>
+    <div class="card p-4 mb-3">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Активировать</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

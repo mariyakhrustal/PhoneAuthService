@@ -1,0 +1,21 @@
+{% extends 'users/base.html' %}
+
+{% block title %}Авторизация{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-5">Вход по номеру телефона</h1>
+    <div class="card p-4 mb-3">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <p>
+                {{ form.phone.label_tag }}<br>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </p>
+            <button type="submit" class="btn btn-primary">Получить код</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'users/base.html' %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-5">Ваш профиль</h1>
+    <div class="card p-4 mb-3">
+        <p><b>Телефон:</b> {{ user.phone }}</p>
+        <p><b>Ваш инвайт-код:</b> {{ user.invite_code }}</p>
+        {% if not user.activated_invite_code %}
+        <h5 class="mb-2">Ввести инвайт-код</h5>
+        <a class="btn btn-primary" style="width: 250px;" href="{% url 'users:activate_invite' %}">Активировать
+            инвайт-код</a>
+        {% else %}
+        <p>Вы активировали инвайт-код: {{ user.activated_invite_code.invite_code }}</p>
+        {% endif %}
+        <h5 class="mb-2 mt-3">Ваши рефералы</h5>
+        <ul>
+            {% for referral in referrals %}
+            <li>{{ referral.phone }}</li>
+            {% empty %}
+            <li>Нет рефералов</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
